@@ -107,8 +107,8 @@ def test_formeln_geben_nan_bei_ueberlast():
 
 # ---------------------------------------------------------------- D: die Rechnung mit der Dreiterm-Form (nicht die Form selbst) und das Optimum
 def test_formeloptimum_handbeispiel_d():
-    """Beispiel A, Dreiterm-Form (Lesestufe S): Optimum bei 44 s (Raster 1 s), C0 = 46 s kostet 0,13 % mehr; 0,7·C0 (32 s) +23,2 %, 1,3·C0 (60 s) +7,3 %, 2·C0 (92 s) +34,8 %.
-    Das prüft die Rechnung, nicht die Formel (die steht in den Lehrbüchern; am Original zu prüfen)."""
+    """Beispiel A, Dreiterm-Form: Optimum bei 44 s (Raster 1 s), C0 = 46 s kostet 0,13 % mehr; 0,7·C0 (32 s) +23,2 %, 1,3·C0 (60 s) +7,3 %, 2·C0 (92 s) +34,8 %.
+    Das prüft die Rechnung, nicht die Formel (Quelle: Neumann/Oertel 2015, Gleichung 1)."""
     inst = _inst_zwei_phasen()
     cs = np.arange(25.0, 200.0, 1.0)
     dv = np.array([S.formula_mean(inst, float(c), S.d_webster3) for c in cs])

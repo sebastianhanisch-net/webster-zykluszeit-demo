@@ -26,9 +26,9 @@ gleich sorgfältig abgestimmt sind? Alle Antworten sind **Modellbefunde auf den 
   Die eigene Folgezeit des Fahrzeugs zählt nicht in die Wartezeit, das Warten auf die Folgezeiten der Fahrzeuge davor schon.
 * **Formeln** (je Gruppe berechnet, dann mit dem Strom q gewichtet über die Gruppen gemittelt; fehlt, wenn eine Gruppe x = q/(s·λ) ≥ 0,98 hat, λ = Grünanteil g/C der Gruppe): gleichmäßiger Term d1; zufälliger Term d2 = x²/(2q(1 − x)) (die M/D/1-Wartezeit:
   bei Dauergrün, λ = 1, genau diese; für λ < 1 hat d2 dieselbe Gestalt mit der Kapazität s·λ); Dreiterm-Form nach Websters Näherung d1 + d2 − 0,65·(C/q²)^(1/3)·x^(2+5λ); 0,9·(d1 + d2); HCM-Form d1 + 900·T·[(x − 1) + √((x − 1)² + 8·k·I·x/(c·T))]
-  mit T = 2 h, k = 0,5, I = 1 und c = Kapazität in Fz/h (ohne Progressionsfaktor und ohne Anfangswarteschlange). Sie stammen aus Lehrtexten und sind nicht am Original geprüft; die Demo prüft ihre Rechnung, nicht die Formeln. Lesestufen: siehe „Quellen“.
+  mit T = 2 h, k = 0,5, I = 1 und c = Kapazität in Fz/h (ohne Progressionsfaktor und ohne Anfangswarteschlange). Die Dreiterm-Form steht so bei Neumann und Oertel (2015), d2, der Faktor 0,9 und die HCM-Form stehen in den NPTEL-Kursunterlagen (siehe „Quellen“); die Demo prüft ihre Rechnung, nicht die Formeln.
 * **Grüne Welle:** Straße mit 4 bis 10 Kreuzungen (Messreihen: 6 bis 10), Zykluszeit 60 bis 120 s, Wunschgeschwindigkeit v·(1 + σ·ξ), Folgezeit 2 s. Welten: W0 nur Hauptstraße; W1 mit Abbiegern und Nebenstraßen (Zufluss und Abbiegerate im Gleichgewicht);
-  W2 wie W1 mit Streckenrauschen. **MAXBAND** ist eine Eigenformulierung (gemischt-ganzzahliges Programm, HiGHS über `scipy.optimize.milp`) mit der Struktur aus Cabezas und García (arXiv 1805.03982); das Original von 1981 ist nicht gelesen.
+  W2 wie W1 mit Streckenrauschen. **MAXBAND** ist hier vereinfacht, in Anlehnung an die Darstellung bei Cabezas und García (arXiv 1805.03982), als gemischt-ganzzahliges Programm (HiGHS über `scipy.optimize.milp`) eigen formuliert: eine einzelne Straße ohne Linksabbiegerphasen, feste Zykluszeit und Geschwindigkeit (dort: Straßennetz, Zykluszeit und Geschwindigkeit in Grenzen frei, Linksabbiegerphasen wählbar).
   Die Bandbreite wird unabhängig vom Modell auf einem Raster von Startzeiten nachgemessen. Der Aufbau steht im 📐-Expander der App.
 * **Straßenmodell** (aus `wzz_arterial.py`, alles Annahmen der Demo): ein Basisabstand von 200 bis 700 m, je Strecke mal 0,7 bis 1,3; mittlere Wunschgeschwindigkeit v = 11 bis 16 m/s, je Fahrzeug v·(1 + σ·ξ) mit ξ standardnormal, begrenzt auf 0,5·v bis 1,5·v
   (σ = 0,04 bis 0,15 in der Hauptmessung); Zykluszeit 60 bis 120 s in Stufen von 10 s; Grün der Hauptstraße g = 45 bis 65 % von C − 8 s (8 s je Zyklus gehören der Nebenstraße); Zufluss der Hauptstraße je Richtung Poisson mit 35 bis 100 % von 0,7·0,5·g/C Fz/s.
@@ -36,9 +36,10 @@ gleich sorgfältig abgestimmt sind? Alle Antworten sind **Modellbefunde auf den 
   ein Halt ist eine Wartezeit über 2,5 s. W1: je Fahrzeug und Kreuzung Austritt mit der Wahrscheinlichkeit ρ = 0,08 bis 0,20; die Nebenstraße einer Kreuzung liefert je Richtung einen Poisson-Zufluss gleich ρ·(0,8 bis 1,2) mal dem Zufluss der Hauptstraße,
   bedient im Fenster der Länge C − g − 8 s ab g + 4 s nach dem Fensterbeginn der Hauptstraße, danach Einfahrt in die Hauptstraße. W2: dazu Streckenrauschen, die Geschwindigkeit je Strecke mal (1 + s·ξ) mit s = 0,05 bis 0,12 (nicht unter 0,3·v). Je Lauf 3600 s, Ankünfte
   ab 300 s zählen. Die Zufallsgrößen hängen am Fahrzeug: jeder Versatz-Satz sieht dieselben Fahrzeuge (gemeinsame Zufallszahlen).
-* **Quellen und Lesestufen** (Lesestufe T = Teile der Seite, gelesen über die automatische Zusammenfassung eines Abrufwerkzeugs, kein Volltext; S = Suchzusammenfassung): Webster, F. V.: *Traffic signal settings*, Road Research Technical Paper 39, 1958 (nicht gelesen).
-  Zykluszeitformel, d1, d2 und der Faktor 0,9 sind an Lehrtexten nachgelesen (FHWA Signal Timing Manual Kapitel 6, NPTEL Modul 7; T), die HCM-Form d2 an einer Wikibooks-Seite (T). **Die Dreiterm-Form steht in keinem gelesenen Text**, nur in einem Auszug eines Suchtreffers (S); die Demo prüft ihre Rechnung, nicht die Formel.
-  MAXBAND: Little, Kelson, Gartner 1981 (nicht gelesen); die Struktur folgt Cabezas, García: *A Heuristic Algorithm for Traffic Light Synchronization Based on the MAXBAND Model*, arXiv 1805.03982 (Gleichungen 1 bis 10; T). Robertson: Voreinstellungen laut Suchtexten (S).
+* **Quellen:** Zykluszeitformel (1,5·L + 5)/(1 − Y): Henry, R. D.: *Signal Timing on a Shoestring*, FHWA-HOP-07-006, 2005, Abschnitt „Webster's Equation“ (dort für zufällige Ankünfte und feste Steuerung, nicht nahe der Kapazität).
+  Dreiterm-Form: Neumann, T., Oertel, R.: *Structural properties and graphical implications of Webster's delay formula*, 2015, Gleichung 1 (Manuskriptfassung, elib.dlr.de/95529). d1, d2, Faktor 0,9 und HCM-Form (d2 = 900·T·[…] mit k = 0,5 bei fester Steuerung und I = 1 für die Einzelkreuzung): NPTEL, Modul 7, Lecture 35 *Signalized Intersection Delay Models*.
+  Nach diesen Texten gehen die Formeln auf F. V. Webster, *Traffic signal settings*, Road Research Technical Paper 39, 1958, zurück. MAXBAND: Cabezas, X., García, S.: *A Heuristic Algorithm for Traffic Light Synchronization Based on the MAXBAND Model*, arXiv 1805.03982; das Modell geht nach dieser Arbeit auf Little (1966) und Little, Kelson, Gartner (1981) zurück.
+  Robertson-Dispersion: Farzaneh, M.: *Modeling Traffic Dispersion*, Dissertation, Virginia Tech, 2005 (Abschnitt zu Robertsons Rekursion, Tabelle mit den Werten des TRANSYT-7F-Handbuchs).
 * **Alle Daten sind erfunden:** Kreuzungen und Straßen entstehen aus Zufalls-Seeds (eigener SplitMix64, `wzz_rng.py`).
 
 ## Methodik
@@ -59,7 +60,7 @@ Die Zahlen der Befundtabelle stehen in `tests/test_claims.py` in der erwarteten 
 | Frage | Befund (Modell, erfundene Daten) |
 |---|---|
 | Webster gegen das beste Raster (Raster bis 500 s, 240 Kreuzungen, Y = 0,30 bis 0,95) | Höchstens 5 % über dem auf den Kalibrier-Seeds gewählten Raster-Zyklus bei **221 von 240**, Median **+1,5 %**; bei Y < 0,9: 216 von 224; der gewählte Zyklus ist nicht das wahre Optimum, die Verhältnisse sind deshalb eher zu klein als zu groß |
-| Hohe Auslastung | Y ≥ 0,9: **5 von 16** (31 %) innerhalb 5 % (n = 16 ist klein; die Zusatzreihe gibt 15 von 39, also 38 %), Median **+6,7 %**; Zusatzreihe (Y = 0,85 bis 0,95): Median +6,8 %; Websters Zyklus über 300 s bei 11 von 240 |
+| Hohe Auslastung | Y ≥ 0,9: **5 von 16** (31 %) innerhalb 5 % (n = 16 ist klein), Median **+6,7 %**; Zusatzreihe (80 Kreuzungen, Y = 0,85 bis 0,95): bei Y ≥ 0,9 sind es 15 von 39, also 38 %, Median +6,8 %; über alle 80 Median +3,3 %; Websters Zyklus über 300 s bei 11 von 240 der Hauptreihe |
 | Vorzeichen hängt am Raster (nur bei 0,8 ≤ Y < 0,9 gemessen) | Bei 0,8 ≤ Y < 0,9: Raster bis 120 s: Median **−6,5 %** (besser bei 19 von 27, gewählter Zyklus bei 20 von 27 am Rand 120 s); Raster bis 240 s: Median **+2,3 %** (Rand 3 von 34). Die Nenner unterscheiden sich, weil bei 7 der 34 Kreuzungen das Raster bis 120 s keinen stabilen Zyklus hat und sie dort fehlen: die beiden Vorzeichen gelten nicht für dieselben Kreuzungen |
 | Raster bei Y ≥ 0,9 | Raster bis 120 s: bei **16 von 16** Kreuzungen kein stabiler Raster-Zyklus, kein Vergleich möglich; bis 240 s bei 2 von 16 keiner, bei den übrigen 14 Median **+6,1 %** (6 von 14 innerhalb 5 %); bis 500 s Median +6,7 %. Eine Abhängigkeit von der Rasterobergrenze ist deshalb nur für 0,8 ≤ Y < 0,9 gemessen |
 | Lage des Optimums (Verhältnisse je Kreuzung, Median über 240 Kreuzungen) | Bester Raster-Zyklus ÷ C0: im Median **0,895** (ein Faktor, kein Wartezeit-Verhältnis); Wartezeit bei f·C0 ÷ Wartezeit bei C0 (Websters Zykluszeit C0 ist der Nenner): f = 0,85 **0,987** (im Median besser als C0), 1,15 **1,056**, 0,7 **1,132**, 1,3 **1,130**, 2 **1,549**; 0,5·C0 bei **240 von 240** instabil (Folge der Formel: 0,5·C0 liegt unter C_min, sobald L > 10 s, und bei l = 6 s ist L ≥ 12; keine Messung eines Schlangenwachstums); bester Faktor 0,85 bei 159 von 240 (der Faktor ist auf den Mess-Seeds selbst gewählt, also optimistisch) |
@@ -88,14 +89,14 @@ gepaarten Differenzen, nicht aus einem festen Umrechnungsfaktor: Median und Mitt
 * Alle Zahlen sind Modellbefunde auf eigenen Generatoren (erfundene Kreuzungen und Straßen, 2 oder 3 Phasen, l = 6 s, Folgezeit h = 1/s je Gruppe); sie gelten nicht für echte Kreuzungen.
 * Das Modell hat **keinen Anlaufverlust** über die Verlustzeit hinaus; Websters Zyklus war deshalb in keiner der 240 Kreuzungen instabil. Mit anderen Annahmen zur Verlustzeit ändern sich die Zahlen.
 * Ab Y ≥ 0,9 hängt das Ergebnis am Horizont von 7200 s; Y ist gleichverteilt gezogen (eine Annahme).
-* Die Formeln (Dreiterm-Form, 0,9·(d1 + d2), HCM-Form) sind aus Lehrtexten übernommen und am Original nicht geprüft. MAXBAND ist eine Eigenformulierung, das Original von 1981 ist nicht gelesen.
+* Die Formeln (Dreiterm-Form, 0,9·(d1 + d2), HCM-Form) sind nach den unter „Quellen“ genannten Texten übernommen; die Demo prüft ihre Rechnung, nicht ihre Güte an echten Daten. MAXBAND ist eine vereinfachte Eigenformulierung.
 * **MAXBAND verlangt in beiden Richtungen ein Band** (auch der Breite 0) bei fester Zykluszeit. Das ist genau dann möglich, wenn die Punkte 2·t_i mod 1 (t_i = Fahrzeit bis Kreuzung i in Zyklen) in einen Bogen der Länge 2g/C passen
   (`tests/test_maxband.py`). Sonst meldet HiGHS „unzulässig“, und die Straße hat bei diesem Geschwindigkeitsfaktor kein MAXBAND-Ergebnis: in den 60 Straßen der Hauptreihe bei 1 von 420 Straße-Faktor-Paaren je Welt (60 Straßen · 7 Faktoren; gezählt in W0, je Welt ein Paar, also 3 von 1260 über die drei Welten; eine Straße), in den 30 Straßen der σ-Reihen bei 2 von 210 (wieder eine Straße; bei ihr fehlt auch die Mittelgeschwindigkeit, MAXBAND ohne Abstimmung zählt dort 29 Straßen).
   Die App zeigt dann „kein Ergebnis“.
 * **Strom entlang der Straße:** In W0 liegt die Zahl der Durchfahrten je Kreuzung bei allen Straßen zwischen 0,92 und 1,18 der Zahl an der ersten Kreuzung. In W1 und W2 liegen **5 von 60 Straßen** außerhalb (kleinster und größter Wert: 0,89 und 1,24). Die Hauptvergleiche
   ändern sich ohne diese 5 Straßen nicht (MAXBAND besser als die Fahrzeit-Regel bei 42 von 55 Straßen in W1 und 45 von 55 in W2).
 * Die Pulkauflösung ist mäßig und hängt von der Endkreuzung ab: bei σ = 0,25 und 0,40 sinkt der relative Gewinn der Fahrzeit-Regel zwischen Kreuzung 1 und 5 um 17 %, nicht um ein Viertel (das vorab festgelegte Kriterium), zwischen Kreuzung 1 und 4 aber um 22 % und 39 %; der Verlauf entlang der Straße ist nicht monoton (Kreuzung 5 liegt über Kreuzung 4). Bei σ ≤ 0,15 sinkt er um 7 % (klein, aber gepaart über die Straßen deutlich von null verschieden).
-* Robertsons Dispersion ist ein Rechenbeispiel (α = 0,35 und β = 0,8 sind Voreinstellungen von Programmen und kein belegtes Paar; die Beziehung β = 1/(1 + α) gäbe 20/27); es gibt dazu keine Messung.
+* Robertsons Dispersion ist ein Rechenbeispiel ohne Messung: α = 0,35 (mittlere Reibung) und β = 0,8 (im Programm TRANSYT fest) sind nach Farzaneh (2005) die Werte des TRANSYT-7F-Handbuchs; die dort berichtete Beziehung β = 1/(1 + α) gäbe zu α = 0,35 dagegen β = 20/27.
 * Nicht modelliert: Fußgänger, Spurwechsel, Haltestellen, Parken, zeitlich veränderliche Ströme, mehr als 3 Phasen, Brems- und Beschleunigungsverlust.
 
 ## Befunde und Korrekturen gegenüber dem Plan
@@ -149,9 +150,9 @@ Der Plan (`PLAN-05`) nannte Erwartungen aus einer Vormessung mit anderen Zufalls
 ## Bewusst nicht umgesetzt
 
 * Kein PDF-Export (die Demo hat kein einzelnes Ergebnis, das man ausdrucken würde).
-* Keine Messung der Robertson-Dispersion (nur ein Rechenbeispiel; α und die Einheit von T sind nicht belegt).
+* Keine Messung der Robertson-Dispersion (nur ein Rechenbeispiel; α hängt nach dem TRANSYT-7F-Handbuch von der Reibung auf der Strecke ab).
 * Kein Anlaufverlust, keine Fußgänger, keine veränderlichen Ströme, keine Netze (ein Folgestück der Reihe ist noch nicht veröffentlicht).
-* Kein Variieren der Zykluszeit im MAXBAND-Modell (die Zykluszeit ist fest; das Original lässt sie in einem Intervall frei).
+* Kein Variieren der Zykluszeit im MAXBAND-Modell (die Zykluszeit ist fest; in der Darstellung bei Cabezas und García ist sie in einem Intervall frei).
 
 ## Lokal ausführen
 

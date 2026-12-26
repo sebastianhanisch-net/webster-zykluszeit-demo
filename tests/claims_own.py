@@ -120,6 +120,8 @@ def snippets(raw: dict) -> dict[str, str]:
     h_hi, _, _ = ratios(hoch, y_lo=0.9)
     s["hoch_hi"] = f"{int((h_hi <= 1.05).sum())} von {len(h_hi)}"
     s["hoch_hi_median"] = pc(float(np.median(h_hi)))
+    h_all, _, _ = ratios(hoch)
+    s["hoch_all_median"] = f"über alle {len(h_all)} Median {pc(float(np.median(h_all)))}"
     for cap in (120, 240):
         x, edge, _ = ratios(main, cap=cap, y_lo=0.8, y_hi=0.9)
         s[f"flip{cap}_median"] = pc(float(np.median(x)))

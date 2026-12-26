@@ -94,7 +94,7 @@ def d_random_md1(q: float, x: float) -> float:
 
 
 def d_webster3(cycle: float, ge: float, q: float, s: float) -> float:
-    """Websters Dreiterm-Form d1 + d2 − 0,65·(C/q²)^(1/3)·x^(2+5λ) (Lesestufe S: am Original zu prüfen); nan bei x >= 1."""
+    """Websters Dreiterm-Form d1 + d2 − 0,65·(C/q²)^(1/3)·x^(2+5λ) (Neumann/Oertel 2015, Gleichung 1); nan bei x >= 1."""
     lam = ge / cycle
     if lam <= 0.0:   # Zyklus nicht länger als die Verlustzeit: kein Grün
         return float("nan")
@@ -106,7 +106,7 @@ def d_webster3(cycle: float, ge: float, q: float, s: float) -> float:
 
 
 def d_webster09(cycle: float, ge: float, q: float, s: float) -> float:
-    """Vereinfachte Form 0,9·(d1 + d2) (Lesestufe T, NPTEL); nan bei x >= 1."""
+    """Vereinfachte Form 0,9·(d1 + d2) (NPTEL, Lecture 35); nan bei x >= 1."""
     lam = ge / cycle
     if lam <= 0.0:
         return float("nan")
@@ -117,7 +117,7 @@ def d_webster09(cycle: float, ge: float, q: float, s: float) -> float:
 
 
 def d_hcm(cycle: float, ge: float, q: float, s: float, horizon_h: float = 2.0, k: float = 0.5, i_factor: float = 1.0) -> float:
-    """HCM-Form: d1 + d2 mit d2 = 900·T·[(X − 1) + √((X − 1)² + 8·k·I·X/(c·T))], T = 2 h, k = 0,5, I = 1 (Lesestufe T, Wikibooks); c in Fz/h."""
+    """HCM-Form: d1 + d2 mit d2 = 900·T·[(X − 1) + √((X − 1)² + 8·k·I·X/(c·T))], T = 2 h, k = 0,5, I = 1 (NPTEL, Lecture 35); c in Fz/h."""
     lam = ge / cycle
     if lam <= 0.0:
         return float("nan")

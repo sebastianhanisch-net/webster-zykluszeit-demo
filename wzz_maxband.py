@@ -1,8 +1,9 @@
 """MAXBAND als gemischt-ganzzahliges Programm (HiGHS über `scipy.optimize.milp`): Offsets, die die Summe der Bandbreiten beider Richtungen maximieren.
 
-Das ist die Eigenformulierung dieser Demo mit der Struktur, die Cabezas und García (arXiv 1805.03982, Gleichungen 1 bis 10, Lesestufe T) beschreiben: Bandbreite im Grünfenster, ganzzahlige
-Schleifenbedingungen je Kreuzung, gemeinsame Zykluszeit als Voraussetzung. Das Original von Little, Kelson und Gartner (1981) ist nicht gelesen. Die Demo prüft ihr MILP gegen die Bandbreite, die
-direkt auf einem Raster von Startzeiten gemessen wird (`wzz_arterial.band_interval`), und gegen Handrechnungen mit zwei Kreuzungen.
+Das ist eine vereinfachte Eigenformulierung in Anlehnung an die Darstellung bei Cabezas und García (arXiv 1805.03982, Formulierung LM 2.1): Bandbreite im Grünfenster, ganzzahlige Variablen
+je Kreuzung, gemeinsame Zykluszeit als Voraussetzung. Dort sind Zykluszeit und Geschwindigkeiten in Grenzen frei, Linksabbiegerphasen wählbar und ein Straßennetz abgedeckt; hier ist es eine Straße
+mit fester Zykluszeit und Geschwindigkeit. Die Demo prüft ihr MILP gegen die Bandbreite, die direkt auf einem Raster von Startzeiten gemessen wird (`wzz_arterial.band_interval`), und gegen
+Handrechnungen mit zwei Kreuzungen.
 
 Modell: Kreuzung i hat in jedem Zyklus C das Grünfenster [φ_i + k·C, φ_i + k·C + g). Ein Fahrzeug, das zur Zeit τ an Kreuzung 0 abfährt und mit der Geschwindigkeit v fährt, erreicht Kreuzung i zur Zeit
 τ + T_i (T_i = Fahrzeit). Das Hinband ist ein Intervall [a, a + b] der Startzeit, für das alle Kreuzungen im Fenster erreicht werden; das Rückband [c, c + b̄] gilt für die Gegenrichtung (Fahrzeit T_i

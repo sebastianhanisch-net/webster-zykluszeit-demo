@@ -1,8 +1,8 @@
 """Robertsons Pulk-Dispersion als Rechenbeispiel (kein Messwert): ein Pulk läuft von einer Kreuzung zur nächsten und wird dabei verschmiert.
 
-Form (Lesestufe S, Suchtexte zu NPTEL Modul 4 und TRANSYT-7F; am Original zu prüfen): q_ab(t) = F·q_auf(t − τ) + (1 − F)·q_ab(t − 1) mit F = 1/(1 + α·β·T), τ = β·T.
-Die Werte von α und β sind Voreinstellungen von Programmen (TRANSYT-7F: β = 0,8 fest, α unter 0,25; 0,35; 0,5 wählbar), kein belegtes Paar; die Beziehung β = 1/(1 + α) (NPTEL)
-liefert für α = 0,35 den Wert β = 20/27 ≈ 0,74, also einen anderen als 0,8. Die Einheit von T ist am Original nicht geprüft; hier steht T in Sekunden (Annahme).
+Form nach Farzaneh (2005), Modeling Traffic Dispersion, Dissertation Virginia Tech, Gleichungen 2.14 und 2.15: q_ab(t) = F·q_auf(t − τ) + (1 − F)·q_ab(t − 1) mit F = 1/(1 + α·β·T), τ = β·T;
+T ist die mittlere Fahrzeit in Zeitschritten (hier Schritte von 1 s). Nach der Tabelle dort nennt das TRANSYT-7F-Handbuch β = 0,8 und α = 0,25, 0,35 oder 0,5 (geringe, mittlere, starke Reibung);
+die ebenfalls dort berichtete Beziehung β = 1/(1 + α) liefert für α = 0,35 den Wert β = 20/27 ≈ 0,74, also einen anderen als 0,8.
 Das Rechenbeispiel zeigt nur die Erhaltung und die Form der Glättung: die Summe der Fahrzeuge bleibt, die Spitze sinkt, der Pulk kommt später an."""
 
 from __future__ import annotations

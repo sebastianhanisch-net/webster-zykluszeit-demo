@@ -271,8 +271,8 @@ with tabs[1]:
     st.caption("Welt W1 (σ 0,04 bis 0,15), Gewinn der Fahrzeit-Regel gegen das Zufall-Mittel in Sekunden je Durchfahrt. Fahrzeuge aus Nebenstraßen fahren nicht im Pulk der Hauptstraße; ihr Gewinn kann negativ sein.")
     f = RB.robertson_factor(0.35, 0.8, 30.0)
     pk = RB.peak_after_pulse(0.35, 0.8, 30.0)
-    st.info(f"**Rechenbeispiel, keine Messung (Robertson-Dispersion):** Ein Pulk von 10 s Länge läuft über eine Strecke mit T = 30 s (Annahme: Sekunden). Mit α = 0,35 und β = 0,8 ist F = 1/(1 + α·β·T) = {fmt(f, 3)}; "
-            f"die Spitze sinkt auf {fmt(pk, 3)} der ursprünglichen Höhe, die Summe der Fahrzeuge bleibt. Die Werte α und β sind Voreinstellungen von Programmen und kein belegtes Paar.")
+    st.info(f"**Rechenbeispiel, keine Messung (Robertson-Dispersion):** Ein Pulk von 10 s Länge läuft über eine Strecke mit T = 30 s mittlerer Fahrzeit (Zeitschritte von 1 s). Mit α = 0,35 und β = 0,8 ist F = 1/(1 + α·β·T) = {fmt(f, 3)}; "
+            f"die Spitze sinkt auf {fmt(pk, 3)} der ursprünglichen Höhe, die Summe der Fahrzeuge bleibt. α = 0,35 (mittlere Reibung) und β = 0,8 sind nach Farzaneh (2005) die Werte des TRANSYT-7F-Handbuchs; die Beziehung β = 1/(1 + α) gäbe dagegen β = 0,74.")
 
 # ================================================================================================================================================
 # Grenzen, Annahmen, Formeln
@@ -299,8 +299,8 @@ with st.expander("Annahmen, Grenzen und bekannte Probleme"):
         f"""
 * **Alle Daten sind erfunden.** Kreuzungen und Straßen entstehen aus Zufalls-Seeds; Ströme, Sättigungsfluss ({C.SATURATION} Fz/s je Fahrstreifen, je Gruppe mit einem Abschlag für Links- und Rechtsabbieger; die Formel steht in der README), Verlustzeit und Straßenabstände sind Annahmen der Demo.
 * **Wartezeit** ist Bedienbeginn minus Ankunft, gezählt für Ankünfte in [{int(C.T_WARM)}; {int(C.T_HORIZ)}] s; sie enthält keinen Brems- und Beschleunigungsverlust und ist nicht die HCM-„control delay“.
-* **Die Formeln** (Dreiterm-Form nach Webster, 0,9·(d1 + d2), HCM-Form) sind aus Lehrtexten übernommen und nicht am Original geprüft; die Demo prüft ihre Rechnung, nicht die Formel.
-* **MAXBAND** ist hier eine Eigenformulierung mit der Struktur aus der Literatur (arXiv 1805.03982), nicht das Original von 1981; die Bandbreite wird unabhängig auf einem Raster nachgemessen.
+* **Die Formeln** (Dreiterm-Form nach Webster, 0,9·(d1 + d2), HCM-Form) sind nach den Quellen unter „Literatur“ im Formel-Expander übernommen; die Demo prüft ihre Rechnung, nicht die Formel.
+* **MAXBAND** ist hier vereinfacht, in Anlehnung an die Darstellung bei Cabezas und García (arXiv 1805.03982): eine Straße ohne Linksabbiegerphasen, feste Zykluszeit und Geschwindigkeit; die Bandbreite wird unabhängig auf einem Raster nachgemessen.
 * **Die Straßenwelten** sind im Gleichgewicht gewählt (Zufluss aus Nebenstraßen gleich Abbiegerate, ± 20 %); bei einigen Straßen weicht der Strom entlang der Straße trotzdem stärker ab (Zahlen in der README).
 * **Robertson** ist ein Rechenbeispiel ohne Messwert.
 * Die Zufallszahlen sind ein eigener SplitMix64; neu gerechnete Messreihen weichen auf anderen Plattformen höchstens in der letzten Binärstelle ab.
@@ -352,13 +352,13 @@ $$d_{\mathrm{HCM}} = d_1 + 900\,T\left[(x - 1) + \sqrt{(x-1)^2 + \frac{8\,k\,I\,
 
 **Simulation:** Je Gruppe bedient eine Warteschlange (FIFO) mit Folgezeit $h = 1/s$ nur im Grünfenster; die Wartezeit ist Bedienbeginn minus Ankunft (die eigene Folgezeit zählt nicht, das Warten auf die Folgezeiten der Fahrzeuge davor schon). Die Warteschlangen sind bei $t = 0$ leer. „Instabil“ heißt $C \le C_{\min}$ (aus der Formel); die Simulation hat keinen eigenen Test.
 
-**Grüne Welle (MAXBAND, Eigenformulierung).** Gegeben Kreuzungen $i = 0, \dots, n-1$ mit Fahrzeiten $t_i$ (in Zyklen) von Kreuzung 0 bis Kreuzung $i$ bei der Mittelgeschwindigkeit ($t_0 = 0$), Grünanteil $\gamma = g/C$; gesucht Versätze $\varphi_i \in [0,1)$, ganze Zahlen $k_i$, $\bar k_i$ und Bandanfänge $a$, $c$ mit größter Bandbreitensumme. Das Hinband $[a, a + b]$ sind Abfahrtszeiten an Kreuzung 0; in der Gegenrichtung erreicht ein Fahrzeug Kreuzung $i$ zur Zeit $\tau - t_i$, mit $\tau$ = Abfahrtszeit an der letzten Kreuzung plus $t_{n-1}$ (auf Kreuzung 0 hochgerechnete Zeit), und das Rückband $[c, c + \bar b]$ sind solche Zeiten $\tau$, nicht Abfahrtszeiten am Ende der Straße:
+**Grüne Welle (MAXBAND, vereinfachte Eigenformulierung).** Gegeben Kreuzungen $i = 0, \dots, n-1$ mit Fahrzeiten $t_i$ (in Zyklen) von Kreuzung 0 bis Kreuzung $i$ bei der Mittelgeschwindigkeit ($t_0 = 0$), Grünanteil $\gamma = g/C$; gesucht Versätze $\varphi_i \in [0,1)$, ganze Zahlen $k_i$, $\bar k_i$ und Bandanfänge $a$, $c$ mit größter Bandbreitensumme. Das Hinband $[a, a + b]$ sind Abfahrtszeiten an Kreuzung 0; in der Gegenrichtung erreicht ein Fahrzeug Kreuzung $i$ zur Zeit $\tau - t_i$, mit $\tau$ = Abfahrtszeit an der letzten Kreuzung plus $t_{n-1}$ (auf Kreuzung 0 hochgerechnete Zeit), und das Rückband $[c, c + \bar b]$ sind solche Zeiten $\tau$, nicht Abfahrtszeiten am Ende der Straße:
 
 $$\max\; b + \bar b \quad \text{u. d. N.}\quad \varphi_i + k_i \le a + t_i, \qquad a + t_i + b \le \varphi_i + k_i + \gamma,$$
 
 $$\varphi_i + \bar k_i + t_i \le c, \qquad c + \bar b \le \varphi_i + \bar k_i + t_i + \gamma, \qquad 0 \le b, \bar b \le \gamma.$$
 
-**Literatur.** Webster, F. V.: Traffic signal settings, Road Research Technical Paper 39, 1958 (nicht gelesen; Zykluszeitformel, $d_1$, $d_2$ und der Faktor 0,9 an Lehrtexten nachgelesen, die Dreiterm-Form dort nicht gefunden, siehe README). Cabezas, García: A Heuristic Algorithm for Traffic Light Synchronization Based on the MAXBAND Model, arXiv 1805.03982 (Struktur des MAXBAND-Modells, Gleichungen 1 bis 10 nur teilweise gelesen). Little, Kelson, Gartner: MAXBAND, 1981 (nicht gelesen).
+**Literatur.** Henry, R. D.: Signal Timing on a Shoestring, FHWA-HOP-07-006, 2005 (Zykluszeitformel). Neumann, T., Oertel, R.: Structural properties and graphical implications of Webster's delay formula, 2015 (Dreiterm-Form). NPTEL, Modul 7, Lecture 35: Signalized Intersection Delay Models ($d_1$, $d_2$, Faktor 0,9, HCM-Form). Cabezas, X., García, S.: A Heuristic Algorithm for Traffic Light Synchronization Based on the MAXBAND Model, arXiv 1805.03982. Farzaneh, M.: Modeling Traffic Dispersion, Dissertation, Virginia Tech, 2005 (Robertson-Dispersion). Nach diesen Texten gehen die Formeln auf Webster (1958) zurück, MAXBAND auf Little (1966) und Little, Kelson, Gartner (1981).
         """
     )
 
